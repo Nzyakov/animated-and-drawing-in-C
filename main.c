@@ -1,7 +1,10 @@
 #include <stdio.h>
 #include "drawing.h"
-int pr_cara(int x);
-int sch(int x);
+
+void pr_cara(int x);
+void sch(int x);
+void kvetina(int x, int y);
+
 
 
 int main(){
@@ -31,38 +34,37 @@ int main(){
 }
 
 
-int pr_cara(int x){
+void pr_cara(int x){
     printf("Vyberte si dlouzku cary:\n");
     scanf("%d", &x);
     for(int i = 1; i <= x; i++){
-        set_black_color();
-        printf(" ");
         set_green_color();
         draw_pixel();
         move_right();
+        move_right();
         }
-    end_drawing();
+        end_drawing();
 
 }
 
-int sch(int x){
-
-
-
-}
-
-
-void sch_rv(){
-    int x = 3;
-    for (int i = 0 ;i < x; i++)
+void sch(int x){
+    printf("Vyberte si pocet schod:\n");
+    scanf("%d",&x);
+    for (int i = 1; i < x; i++)
     {
-        set_red_color();
+        set_green_color();
         draw_pixel();
         move_right();
+        move_down();
+        draw_pixel();
+
     }
     end_drawing();
 }
 
-void sch_dl(){
-
+void kvetina(int x, int y){
+    int vyska = x, sirka = y; //udob
+    printf("Cau, ja muzu pro tebe vykreslit kvetinu, zadej vysku a sirku:\n");
+    scanf("%d %d",&vyska,&sirka);
+    
 }
